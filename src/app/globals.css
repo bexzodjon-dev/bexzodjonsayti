@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+@import "tailwindcss";
+
+
+/* ─── Design Tokens ──────────────────────────────────── */
+:root {
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+
+  /* Sky-blue palette */
+  --sky-100: #e0f4ff;
+  --sky-200: #b3e4ff;
+  --sky-300: #80d1ff;
+  --sky-400: #40b8ff;
+  --sky-500: #00a8ff;
+  --sky-600: #0087cc;
+  --sky-glow: rgba(0, 168, 255, 0.18);
+  --sky-glow-md: rgba(0, 168, 255, 0.35);
+  --sky-glow-lg: rgba(0, 168, 255, 0.55);
+
+  /* Glass surface */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-dark: rgba(255, 255, 255, 0.50);
+  --glass-border: rgba(0, 168, 255, 0.15);
+  --glass-border-hover: rgba(0, 168, 255, 0.38);
+  --glass-shadow: 0 8px 40px rgba(0, 120, 200, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --glass-shadow-hover: 0 16px 56px rgba(0, 120, 200, 0.16), 0 4px 16px rgba(0, 0, 0, 0.06);
+
+  /* Typography */
+  --text-primary: #0a1628;
+  --text-secondary: #3d5a80;
+  --text-muted: #7a9bc0;
+
+  /* Background */
+  --bg-base: #f8fbff;
+  --bg-base-2: #f0f7ff;
+}
+
+/* ─── Base Reset ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 168, 255, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(0, 120, 200, 0.05) 0%, transparent 60%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Glassmorphism Utility ──────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.glass:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.glass-dark {
+  background: var(--glass-bg-dark);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* ─── Animations ─────────────────────────────────────── */
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; transform: scale(1); box-shadow: 0 0 0 0 var(--sky-glow-lg); }
+  50%       { opacity: 1;   transform: scale(1.08); box-shadow: 0 0 0 12px rgba(0,168,255,0); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 0.7; }
+  70%  { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(0.9); opacity: 0; }
+}
+
+@keyframes price-flash-up {
+  0%, 100% { color: inherit; }
+  40%       { color: var(--sky-500); text-shadow: 0 0 12px var(--sky-glow-md); }
+}
+
+@keyframes price-flash-down {
+  0%, 100% { color: inherit; }
+  40%       { color: #e05a7a; text-shadow: 0 0 12px rgba(224, 90, 122, 0.4); }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes slide-in-up {
+  from { transform: translateY(32px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes draw-line {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px var(--sky-glow), 0 0 40px rgba(0,168,255,0.06); }
+  50%       { box-shadow: 0 0 32px var(--sky-glow-md), 0 0 64px rgba(0,168,255,0.12); }
+}
+
+/* ─── Animation Classes ──────────────────────────────── */
+.animate-breathe     { animation: breathe 3s ease-in-out infinite; }
+.animate-pulse-ring  { animation: pulse-ring 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+.animate-slide-right { animation: slide-in-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-slide-up    { animation: slide-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-float       { animation: float 4s ease-in-out infinite; }
+.animate-fade-in     { animation: fade-in 0.4s ease both; }
+.animate-glow-pulse  { animation: glow-pulse 3s ease-in-out infinite; }
+.animate-ticker      { animation: ticker-scroll 30s linear infinite; }
+
+.price-up   { animation: price-flash-up   1.2s ease both; }
+.price-down { animation: price-flash-down 1.2s ease both; }
+
+.chart-line {
+  stroke-dasharray: 1000;
+  animation: draw-line 2s ease forwards;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,168,255,0.2); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,168,255,0.4); }
+
+/* ─── Chat Input ─────────────────────────────────────── */
+.chat-input {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+.chat-input::placeholder { color: var(--text-muted); }
+.chat-input:focus {
+  border-color: rgba(0,168,255,0.5);
+  box-shadow: 0 0 0 3px rgba(0,168,255,0.12);
+}
+
+/* ─── Ticker Bar ─────────────────────────────────────── */
+.ticker-wrap { overflow: hidden; position: relative; }
+.ticker-wrap::before,
+.ticker-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 64px;
+  z-index: 2;
+  pointer-events: none;
+}
+.ticker-wrap::before { left: 0;  background: linear-gradient(to right, var(--bg-base), transparent); }
+.ticker-wrap::after  { right: 0; background: linear-gradient(to left,  var(--bg-base), transparent); }
+
+/* ─── Product Card Hover ─────────────────────────────── */
+.product-card {
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover), 0 0 0 1px rgba(0,168,255,0.08);
+}
+
+/* ─── Micro-chip Tag ─────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.tag-sky   { background: rgba(0,168,255,0.10); color: var(--sky-600); border: 1px solid rgba(0,168,255,0.2); }
+.tag-green { background: rgba(16,185,129,0.10); color: #059669; border: 1px solid rgba(16,185,129,0.2); }
+.tag-rose  { background: rgba(225,29,72,0.10);  color: #e11d48;  border: 1px solid rgba(225,29,72,0.15); }
+
+/* ─── Section Header ─────────────────────────────────── */
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sky-600);
+}
